@@ -1147,7 +1147,7 @@ html:not(.dm-score-only):not(.dm-slots-only) #home .full{
 
   <section id="free-slots" aria-labelledby="dm-slot-title">
     <div class="dm-slots-shell" id="dm33Catalog">
-      <header class="dm-slots-head"><div class="dm-slots-brand">DAMIANI | FREE SLOT</div><h2 id="dm-slot-title">무료 슬롯 체험</h2><p>게임을 선택하면 무료 체험 화면을 연결합니다. 직접 실행 주소가 없는 게임은 원본 무료 체험 링크를 이용할 수 있습니다.</p></header>
+      <header class="dm-slots-head"><div class="dm-slots-brand">DAMIANI | FREE SLOT</div><h2 id="dm-slot-title">무료 슬롯 체험</h2><p>게임을 선택하면 무료 체험 화면을 연결합니다.</p></header>
       <div class="dm-slots-body">
         <div class="dm-filters" id="dmFilters" role="group" aria-label="게임사 필터"></div>
         <form class="dm-search" id="dmSearch"><input id="dmQuery" type="search" placeholder="한글 또는 영문 게임명 검색" aria-label="게임명 검색"><button type="submit">검색</button><button type="button" class="dm-clear" id="dmClear">초기화</button></form>
@@ -1158,9 +1158,9 @@ html:not(.dm-score-only):not(.dm-slots-only) #home .full{
     </div>
     <div id="dm33Player" class="dm33-player" hidden>
       <header class="dm33-player-head"><div><small id="dm33Provider"></small><h2 id="dm33Title"></h2><span id="dm33English"></span></div><button class="dm33-btn" type="button" id="dm33Back">← 게임 목록</button></header>
-      <div class="dm33-tools"><span>무료 체험 모드 · 게임사 직접 연결</span><button class="dm33-btn" id="dm33Reload" type="button">다시 연결</button><button class="dm33-btn" id="dm33Full" type="button">전체화면</button><a class="dm33-btn" id="dm37DirectGame" href="#" target="_self" rel="noopener">게임사에서 직접 열기</a><a class="dm33-btn" id="dm41SourceGame" href="#" target="_self" rel="noopener" hidden>원본 무료 체험 페이지</a></div>
+      <div class="dm33-tools"><span>무료 체험 모드 · 게임사 직접 연결</span><button class="dm33-btn" id="dm33Reload" type="button">다시 연결</button><button class="dm33-btn" id="dm33Full" type="button">전체화면</button></div>
       <iframe id="dm33Frame" title="게임사 무료 데모" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <div class="dm33-status" id="dm33Status">게임사 서버에서 게임을 불러옵니다. 로딩이 끝날 때까지 기다려 주세요. 내부 화면 표시가 제한되면 '게임사에서 직접 열기'로 확인할 수 있습니다.</div>
+      <div class="dm33-status" id="dm33Status">게임사 서버에서 게임을 불러옵니다. 로딩이 끝날 때까지 기다려 주세요.</div>
     </div>
   </section>
 
@@ -1475,17 +1475,17 @@ function go(p){page=p;load();$('dmGameGrid').scrollIntoView({block:'start',behav
 async function openGame(g,push){
  const token=++playRequest;selected=g;$('dm33Catalog').hidden=true;$('dm33Player').hidden=false;
  $('dm33Provider').textContent=g.provider;$('dm33Title').textContent=g.ko;$('dm33English').textContent=g.en;
- $('dm33Frame').src='about:blank';$('dm33Frame').hidden=true;$('dm37DirectGame').removeAttribute('href');$('dm37DirectGame').hidden=true;
- const fallback=$('dm41SourceGame');fallback.hidden=!g.sourceUrl;if(g.sourceUrl)fallback.href=g.sourceUrl;else fallback.removeAttribute('href');
- $('dm33Status').textContent=g.demoUrl?'게임사 무료 체험 주소를 불러오는 중입니다.':'게임사 직접 주소를 확인하는 중입니다. 원본 무료 체험 링크도 이용할 수 있습니다.';
+ $('dm33Frame').src='about:blank';$('dm33Frame').hidden=true;
+ 
+ $('dm33Status').textContent=g.demoUrl?'게임사 무료 체험 주소를 불러오는 중입니다.':'게임사 직접 주소를 확인하는 중입니다.';
  if(push){history.pushState(null,'','?view=slots&game='+encodeURIComponent(g.symbol));scrollTo(0,0)}
  try{
   if(!g.demoUrl){if(location.protocol==='file:'||location.hostname!=='damiani-free-slots-1222.sappy-haven-3311.chatgpt.site')throw Error('원본 무료 체험 주소 이용');const r=await fetch(apiBase+'/api/demo?id='+encodeURIComponent(g.id),{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('연결 실패');const data=await r.json();g.demoUrl=data.demoUrl}
   if(token!==playRequest)return;
   if(!g.demoUrl)throw Error('데모 주소 없음');
-  $('dm33Frame').src=g.demoUrl;$('dm33Frame').hidden=false;$('dm37DirectGame').href=g.demoUrl;$('dm37DirectGame').hidden=false;
+  $('dm33Frame').src=g.demoUrl;$('dm33Frame').hidden=false;
   $('dm33Status').textContent='게임사에서 게임을 불러옵니다. 로딩이 끝날 때까지 기다려 주세요.';
- }catch(e){if(token!==playRequest)return;$('dm33Status').textContent='게임사 직접 실행 주소를 확보하지 못했습니다. 원본 무료 체험 페이지 링크로 이동하거나 다시 연결할 수 있습니다.'}
+ }catch(e){if(token!==playRequest)return;$('dm33Status').textContent='게임사 직접 실행 주소를 확보하지 못했습니다. 다시 연결해 주세요.'}
 }
 function closeGame(push){playRequest++;selected=null;$('dm33Frame').src='about:blank';$('dm33Player').hidden=true;$('dm33Catalog').hidden=false;if(push)history.pushState(null,'','?view=slots');scrollTo(0,0)}
 for(const name of [...new Set([...providers,...locals.map(g=>g.provider)])].filter(n=>!excluded(n))){const b=document.createElement('button');b.type='button';b.className='dm-filter';b.textContent=name;b.onclick=()=>{active=name;page=1;load()};$('dmFilters').append(b)}

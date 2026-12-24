@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>
+/* Normalize legacy empty-query home URLs before the first layout. */
+(() => {
+  const u = new URL(location.href);
+  if (u.search !== '') return;
+  const emptyQuery = u.href.split('#')[0].endsWith('?');
+  if (!emptyQuery && u.hash !== '#home') return;
+  u.search = '';
+  if (u.hash === '#home') u.hash = '';
+  try { history.replaceState(history.state, '', u.href); } catch (_) {}
+})();
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071a3b">
@@ -1294,13 +1306,13 @@ html.dm-score-only body,html.dm-slots-only body {
   <!-- 스크롤 시 나타나는 상단 메뉴 -->
   <header class="topbar" id="topbar">
     <nav class="royal-nav" aria-label="주 메뉴">
-        <a class="dm-nav-gem" href="?#home" aria-label="다미아니 홈">◆</a>
-        <a href="?#home">홈</a>
-        <a href="?#event">이벤트</a>
-        <a href="?#domain">도메인</a>
-        <a href="?#about">소개</a>
-        <a href="?#faq">FAQ</a>
-        <a href="?#contact">문의</a>
+        <a class="dm-nav-gem" href="#home" aria-label="다미아니 홈">◆</a>
+        <a href="#home">홈</a>
+        <a href="#event">이벤트</a>
+        <a href="#domain">도메인</a>
+        <a href="#about">소개</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">문의</a>
         <a class="dm-nav-special" href="?view=score">스코어</a>
         <a class="dm-nav-special" href="?view=slots">무료슬롯</a>
     </nav>
@@ -1749,5 +1761,59 @@ if(frame.getAttribute('src')!==url)frame.src=url;link.href=url;direct.href=url;d
 }set();mq.addEventListener?.('change',set);window.addEventListener('resize',set);window.visualViewport?.addEventListener('resize',set);if('ResizeObserver'in window)new ResizeObserver(set).observe(box);
 })();
 </script>
-<script>(()=>{const update=()=>{const v=new URLSearchParams(location.search).get('view');const wanted=v==='score'?'?view=score':v==='slots'?'?view=slots':'?'+(location.hash||'#home');document.querySelectorAll('.royal-nav a').forEach((a,i)=>{const hit=i!==0&&a.getAttribute('href')===wanted;if(hit)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};update();addEventListener('hashchange',update);addEventListener('popstate',update)})();</script></body>
+<script>
+/* All links back to the main page use the same canonical URL on every device. */
+(() => {
+  const base = new URL(location.href);
+  base.search = '';
+  base.hash = '';
+  const view = () => new URLSearchParams(location.search).get('view');
+  const onMain = () => view() !== 'score' && view() !== 'slots';
+  const navLinks = [...document.querySelectorAll('#topbar .royal-nav a, #home .hero-nav a')];
+  const targets = new Map();
+  for (const a of navLinks) {
+    const original = a.getAttribute('href') || '';
+    const match = original.match(/^\??#(.+)$/);
+    const viewMatch = original.match(/^\?view=(score|slots)$/);
+    if (match) {
+      const section = match[1];
+      targets.set(a, section);
+      if (section === 'home') {
+        a.href = base.href;
+        a.addEventListener('click', (event) => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+              event.metaKey || event.shiftKey || event.altKey || !onMain()) return;
+          event.preventDefault();
+          if (location.href !== base.href) {
+            try { history.pushState(null, '', base.href); }
+            catch (_) { location.assign(base.href); return; }
+          }
+          window.scrollTo({top:0, left:0, behavior:'instant'});
+          update();
+        });
+      } else {
+        a.href = onMain() && !location.search ? '#' + section : base.href + '#' + section;
+      }
+    } else if (viewMatch) {
+      targets.set(a, 'view:' + viewMatch[1]);
+    }
+  }
+  function update() {
+    const active = onMain() ? (location.hash.replace(/^#/, '') || 'home') : 'view:' + view();
+    for (const [a, key] of targets) {
+      if (a.classList.contains('dm-nav-gem')) {
+        a.removeAttribute('aria-current');
+      } else if (key === active) {
+        a.setAttribute('aria-current', 'page');
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    }
+  }
+  update();
+  addEventListener('hashchange', update);
+  addEventListener('popstate', update);
+  addEventListener('pageshow', update);
+})();
+</script></body>
 </html>

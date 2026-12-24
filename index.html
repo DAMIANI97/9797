@@ -1068,6 +1068,191 @@ html:not(.dm-score-only):not(.dm-slots-only) #home .full{
   background:#0b111d !important;
 }
 </style>
+<style id="dm41-layout-only">
+/* DM41 — layout-only refinement. All original artwork, links and event data retained. */
+html:not(.dm-score-only):not(.dm-slots-only) body {
+  padding-top: 0 !important;
+  background: #0b111d !important;
+}
+@media(min-width:701px){
+html body > #topbar {
+  justify-content:center;
+  padding: 14px 22px;
+  pointer-events:none;
+}
+html #topbar .royal-nav {
+  width:min(740px,47vw)!important;
+  max-width:calc(100vw - 44px)!important;
+  pointer-events:auto;
+}
+html #topbar .royal-nav::after {
+  animation:none;
+  background:none;
+}
+}
+html:not(.dm-score-only):not(.dm-slots-only) #home.stage {
+  --hero-h:max(620px,100vh);
+  --hero-h:max(620px,100svh);
+  --art-h:min(var(--hero-h),62.5473vw);
+  --heading-w:min(650px,54vw);
+  width:100%;
+  max-width:none!important;
+  margin:0!important;
+  scroll-margin-top:0;
+}
+#home.stage .art {
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  overflow:hidden;
+}
+#home.stage .full {
+  aspect-ratio:auto!important;
+  height:var(--hero-h)!important;
+  min-height:0!important;
+  background:#0b111d!important;
+}
+/* The unmodified original picture remains in the foreground. A soft version
+   of that same image fills any widescreen margins without cropping the crest. */
+#home.stage .full::before {
+  content:"";
+  position:absolute;
+  inset:-24px;
+  background:var(--hero-desktop) center top/cover no-repeat;
+  filter:blur(18px) brightness(.55);
+  z-index:-3;
+  pointer-events:none;
+}
+#home.stage .hero-background {
+  background-image:var(--hero-desktop)!important;
+  background-size:auto var(--art-h)!important;
+  background-position:center top!important;
+  background-color:transparent!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(var(--art-h) - 24px),transparent var(--art-h));
+}
+#home.stage .full::after {
+  background:linear-gradient(to bottom,transparent 44%,rgba(5,15,30,.08) 57%,rgba(5,15,30,.25) 100%)!important;
+}
+#home.stage .hero-heading {
+  top:calc(var(--art-h) * .545);
+  width:var(--heading-w);
+  max-width:none;
+}
+#home.stage .hero-actions {
+  top:calc(var(--art-h) * .545 + var(--heading-w) * .09786 + clamp(10px,1.5vh,18px));
+  width:min(370px,36vw,41vh);
+  gap:clamp(7px,1.15vh,12px);
+}
+#home.stage .hero-actions .cta {width:90%!important}
+#home.stage .hero-actions #signupCopy {width:80%}
+#home.stage .hero-actions .hero-telegram {width:100%}
+#home.stage .hero-actions .cta::before {animation:none}
+#home.stage .hero-actions .cta:hover::before {filter:brightness(1.12)}
+/* Keep the fixed navigation above page content, but below existing dialogs. */
+html:not(.dm-score-only):not(.dm-slots-only) .modal {z-index:1200}
+html:not(.dm-score-only):not(.dm-slots-only) .toast {z-index:1300}
+html:not(.dm-score-only):not(.dm-slots-only) section.block {
+  scroll-margin-top:80px;
+}
+@media(max-width:700px){
+  html:not(.dm-score-only):not(.dm-slots-only) #home.stage {
+    --hero-h:max(650px,100vh);
+    --hero-h:max(650px,100svh);
+    --art-h:min(124.955vw,540px);
+    --art-top:max(88px,calc((var(--hero-h) - 650px) * .35));
+    --heading-w:min(94vw,440px);
+  }
+  #home.stage .full::before {
+    background-image:var(--hero-mobile);
+    background-position:center center;
+    filter:blur(22px) brightness(.5);
+  }
+  #home.stage .hero-background {
+    background-image:var(--hero-mobile)!important;
+    background-size:auto var(--art-h)!important;
+    background-position:center var(--art-top)!important;
+    mask-image:linear-gradient(to bottom,transparent var(--art-top),#000 calc(var(--art-top) + 24px),#000 calc(var(--art-top) + var(--art-h) - 55px),transparent calc(var(--art-top) + var(--art-h)));
+  }
+  #home.stage .hero-heading {
+    top:calc(var(--art-top) + var(--art-h) * .44);
+    width:var(--heading-w);
+    max-width:none;
+  }
+  #home.stage .hero-actions {
+    top:calc(var(--art-top) + var(--art-h) * .44 + var(--heading-w) * .09786 + 14px);
+    width:min(310px,83vw);
+    gap:10px;
+  }
+  #home.stage .hero-actions #signupCopy {width:85%}
+  #home.stage .hero-actions .cta {width:94%!important}
+  html:not(.dm-score-only):not(.dm-slots-only) section.block {scroll-margin-top:108px}
+}
+@media(max-width:350px){
+  #home.stage .hero-actions {width:88vw;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #home.stage .hero-actions * {animation:none!important;transition:none!important}
+}
+
+
+/* Shared desktop navigation. Mobile uses the original nav styling. */
+@media(min-width:701px){
+/* Navigation geometry is shared by the three views, including on mobile. */
+html body > #topbar {
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;
+  width:100%;
+  margin:0!important;
+  transform:none!important;
+  padding:14px 22px!important;
+}
+html.dm-score-only body,html.dm-slots-only body {
+  padding-top:calc(min(68.79px,4.369vw) + 32px)!important;
+}
+}
+
+
+/* DM45 - mobile layout: larger crest, no empty sky strip, tighter alignment.
+   Keep the original navigation, button sizes, artwork and desktop styling. */
+@media(max-width:700px){
+  html:not(.dm-score-only):not(.dm-slots-only) #home.stage {
+    --art-h:min(140vw,605px);
+    --art-top:0px;
+    --action-top:calc(var(--art-h) * .44 + var(--heading-w) * .09786 + 12px);
+  }
+  #home.stage .full {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    height:auto!important;
+    min-height:0!important;
+    padding-top:var(--action-top);
+    padding-bottom:clamp(26px,7vw,32px);
+  }
+  #home.stage .hero-heading {
+    top:calc(var(--art-h) * .44);
+  }
+  #home.stage .hero-actions {
+    position:relative;
+    left:auto;
+    top:auto;
+    transform:none;
+    flex:none;
+    margin:0;
+  }
+  #home.stage .hero-background {
+    background-position:center top!important;
+    mask-image:none;
+  }
+  #home.stage .full::after {
+    background:linear-gradient(to bottom,transparent calc(100% - 20px),#0b111d 100%)!important;
+  }
+}
+
+</style>
 </head>
 <body>
 <script>

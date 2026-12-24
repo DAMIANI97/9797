@@ -1252,6 +1252,31 @@ html.dm-score-only body,html.dm-slots-only body {
   }
 }
 
+
+/* DM46: narrow/tall desktop windows only.
+   Preserve the widescreen and mobile layouts and the existing artwork scale. */
+@media (min-width:701px) and (max-aspect-ratio:3/2) {
+  #home.stage .full {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    height:auto!important;
+    min-height:var(--art-h)!important;
+    padding-top:calc(var(--art-h) * .545 + var(--heading-w) * .09786 + clamp(10px,1.5vh,18px));
+    padding-bottom:clamp(24px,2.5vw,32px);
+  }
+  #home.stage .hero-actions {
+    position:relative;
+    left:auto;
+    top:auto;
+    transform:none;
+    flex:none;
+    margin:0;
+  }
+  #home.stage .full::after {
+    background:linear-gradient(to bottom,transparent calc(100% - 24px),#0b111d 100%)!important;
+  }
+}
 </style>
 </head>
 <body>
